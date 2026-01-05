@@ -1,0 +1,140 @@
+/* Styles spécifiques à l'interface admin */
+
+/* Tableau de bord */
+.admin-stats-card {
+    border-radius: 10px;
+    color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Tableaux */
+.table-responsive {
+    margin-top: 20px;
+}
+
+.table th {
+    background-color: #f8f9fa;
+    border-top: none;
+    font-weight: 600;
+}
+
+/* Boutons admin */
+.btn-admin {
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-admin-primary {
+    background-color: #4e73df;
+    color: white;
+    border: none;
+}
+
+.btn-admin-primary:hover {
+    background-color: #2e59d9;
+    color: white;
+}
+
+/* Modals admin */
+.modal-admin .modal-content {
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.modal-admin .modal-header {
+    background-color: #4e73df;
+    color: white;
+    border-radius: 10px 10px 0 0;
+}
+
+/* Graphiques */
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+/* Responsive pour admin */
+@media (max-width: 768px) {
+    .admin-sidebar {
+        position: fixed;
+        top: 56px;
+        left: -100%;
+        width: 250px;
+        height: calc(100vh - 56px);
+        transition: left 0.3s ease;
+        z-index: 1000;
+        overflow-y: auto;
+    }
+    
+    .admin-sidebar.show {
+        left: 0;
+    }
+    
+    .admin-content {
+        margin-left: 0 !important;
+    }
+    
+    .admin-stats-card {
+        margin-bottom: 10px;
+    }
+}
+
+/* Badges admin */
+.badge-admin {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* Formulaires admin */
+.admin-form .form-control {
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+
+.admin-form .form-label {
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+/* Navigation admin */
+.admin-nav-pills .nav-link {
+    border-radius: 5px;
+    margin-bottom: 5px;
+    transition: all 0.3s ease;
+}
+
+.admin-nav-pills .nav-link:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+/* Alertes admin */
+.alert-admin {
+    border-radius: 5px;
+    border: none;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.alert-admin-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.alert-admin-warning {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.alert-admin-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+}

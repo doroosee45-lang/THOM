@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration - PhoneFix Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 100;
+            padding: 48px 0 0;
+            box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+            background: linear-gradient(180deg, #2c3e50 0%, #1a252f 100%);
+            color: white;
+        }
+        
+        .sidebar-sticky {
+            position: relative;
+            top: 0;
+            height: calc(100vh - 48px);
+            padding-top: .5rem;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+        
+        .sidebar .nav-link {
+            color: #adb5bd;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s;
+        }
+        
+        .sidebar .nav-link:hover {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .sidebar .nav-link.active {
+            color: white;
+            background-color: rgba(52, 152, 219, 0.3);
+            border-left: 4px solid #3498db;
+        }
+        
+        .sidebar .nav-link i {
+            width: 20px;
+            text-align: center;
+            margin-right: 10px;
+        }
+        
+        .main-content {
+            padding: 20px;
+            margin-left: 280px;
+        }
+        
+        .navbar-admin {
+            background: linear-gradient(90deg, #3498db 0%, #2980b9 100%);
+            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+        }
+        
+        .admin-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,.1);
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .admin-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background-color: #fff;
+            border-bottom: 2px solid #f1f1f1;
+            font-weight: 600;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .table-responsive {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+        }
+        
+        .btn-admin {
+            border-radius: 20px;
+            padding: 8px 20px;
+            font-weight: 500;
+        }
+        
+        .btn-logout {
+            background-color: #e74c3c;
+            border-color: #e74c3c;
+            color: white;
+        }
+        
+        .btn-logout:hover {
+            background-color: #c0392b;
+            border-color: #c0392b;
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+            margin-bottom: 20px;
+        }
+        
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        
+        .admin-welcome {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                position: static;
+                height: auto;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .sidebar-sticky {
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav class="sidebar d-none d-md-block" style="width: 280px;">
+        <div class="sidebar-sticky">
+            <div class="p-4 text-center">
+                <h3><i class="fas fa-mobile-alt"></i> PhoneFix Pro</h3>
+                <p class="text-muted mb-0">Administration</p>
+                <hr class="bg-light">
+            </div>
+            
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#dashboard" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i> Tableau de bord
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#products" data-section="products">
+                        <i class="fas fa-box"></i> Produits
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#orders" data-section="orders">
+                        <i class="fas fa-shopping-cart"></i> Commandes
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#users" data-section="users">
+                        <i class="fas fa-users"></i> Utilisateurs
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#blog" data-section="blog">
+                        <i class="fas fa-blog"></i> Blog
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#stats" data-section="stats">
+                        <i class="fas fa-chart-bar"></i> Statistiques
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#settings" data-section="settings">
+                        <i class="fas fa-cog"></i> Paramètres
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="p-4 mt-auto">
+                <div class="card bg-dark text-white">
+                    <div class="card-body text-center">
+                        <i class="fas fa-user-shield fa-2x mb-3"></i>
+                        <h6 id="adminName">Chargement...</h6>
+                        <span id="adminRole" class="badge bg-warning">Admin</span>
+                        <hr class="bg-light">
+                        <p id="adminTime" class="small"></p>
+                        <button id="logoutBtn" class="btn btn-logout btn-sm btn-admin">
+                            <i class="fas fa-sign-out-alt"></i> Déconnexion
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Navbar pour mobile -->
+        <nav class="navbar navbar-admin d-md-none">
+            <div class="container-fluid">
+                <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#mobileMenu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <span class="navbar-brand text-white">
+                    <i class="fas fa-mobile-alt"></i> Admin
+                </span>
+            </div>
+        </nav>
+        
+        <!-- Menu mobile -->
+        <div class="collapse d-md-none" id="mobileMenu">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <i class="fas fa-user-shield fa-3x text-primary"></i>
+                        <h5 id="adminNameMobile">Chargement...</h5>
+                        <span id="adminRoleMobile" class="badge bg-warning">Admin</span>
+                    </div>
+                    <div class="nav flex-column">
+                        <a class="nav-link active" href="#dashboard" data-section="dashboard">
+                            <i class="fas fa-tachometer-alt"></i> Tableau de bord
+                        </a>
+                        <a class="nav-link" href="#products" data-section="products">
+                            <i class="fas fa-box"></i> Produits
+                        </a>
+                        <a class="nav-link" href="#orders" data-section="orders">
+                            <i class="fas fa-shopping-cart"></i> Commandes
+                        </a>
+                        <a class="nav-link" href="#users" data-section="users">
+                            <i class="fas fa-users"></i> Utilisateurs
+                        </a>
+                        <a class="nav-link" href="#blog" data-section="blog">
+                            <i class="fas fa-blog"></i> Blog
+                        </a>
+                        <a class="nav-link" href="#stats" data-section="stats">
+                            <i class="fas fa-chart-bar"></i> Statistiques
+                        </a>
+                        <a class="nav-link" href="#settings" data-section="settings">
+                            <i class="fas fa-cog"></i> Paramètres
+                        </a>
+                    </div>
+                    <hr>
+                    <button id="logoutBtnMobile" class="btn btn-logout btn-admin w-100">
+                        <i class="fas fa-sign-out-alt"></i> Déconnexion
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Dashboard (Par défaut) -->
+        <section id="dashboard-section" class="section-content">
+            <div class="admin-welcome">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h1><i class="fas fa-tachometer-alt"></i> Tableau de bord</h1>
+                        <p class="mb-0">Bienvenue dans l'interface d'administration de PhoneFix Pro</p>
+                        <small id="lastRefresh" class="text-white-50">Chargement...</small>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <button id="refreshBtn" class="btn btn-light btn-admin">
+                            <i class="fas fa-sync-alt"></i> Rafraîchir
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cartes de statistiques -->
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card admin-card stat-card bg-primary text-white">
+                        <div class="card-body">
+                            <div class="stat-icon">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="stat-value" id="totalProducts">0</div>
+                            <div class="stat-label">Produits</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card admin-card stat-card bg-warning text-dark">
+                        <div class="card-body">
+                            <div class="stat-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-value" id="totalOrders">0</div>
+                            <div class="stat-label">Commandes en attente</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card admin-card stat-card bg-success text-white">
+                        <div class="card-body">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-value" id="totalUsers">0</div>
+                            <div class="stat-label">Utilisateurs</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card admin-card stat-card bg-info text-white">
+                        <div class="card-body">
+                            <div class="stat-icon">
+                                <i class="fas fa-euro-sign"></i>
+                            </div>
+                            <div class="stat-value" id="totalRevenue">0 €</div>
+                            <div class="stat-label">Revenu mensuel</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alerte stock faible et commandes récentes -->
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="card admin-card">
+                        <div class="card-header">
+                            <i class="fas fa-exclamation-triangle text-warning"></i> Produits à faible stock
+                        </div>
+                        <div class="card-body">
+                            <div id="lowStockProducts" class="text-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Chargement...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card admin-card">
+                        <div class="card-header">
+                            <i class="fas fa-clock text-info"></i> Dernières commandes
+                        </div>
+                        <div class="card-body">
+                            <div id="recentOrders" class="text-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Chargement...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Produits -->
+        <section id="products-section" class="section-content" style="display: none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-box"></i> Gestion des Produits</h2>
+                <button class="btn btn-primary btn-admin" data-bs-toggle="modal" data-bs-target="#addProductModal">
+                    <i class="fas fa-plus"></i> Ajouter un produit
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Image</th>
+                            <th>Nom</th>
+                            <th>Catégorie</th>
+                            <th>Prix</th>
+                            <th>Stock</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTable">
+                        <tr>
+                            <td colspan="7" class="text-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Chargement...</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section Commandes -->
+        <section id="orders-section" class="section-content" style="display: none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-shopping-cart"></i> Gestion des Commandes</h2>
+                <div class="btn-group">
+                    <button class="btn btn-outline-primary">Toutes</button>
+                    <button class="btn btn-outline-warning">En attente</button>
+                    <button class="btn btn-outline-info">En traitement</button>
+                    <button class="btn btn-outline-success">Terminées</button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Client</th>
+                            <th>Date</th>
+                            <th>Total</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTable">
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Chargement...</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section Utilisateurs -->
+        <section id="users-section" class="section-content" style="display: none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-users"></i> Gestion des Utilisateurs</h2>
+                <button class="btn btn-success btn-admin">
+                    <i class="fas fa-user-plus"></i> Ajouter un utilisateur
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nom</th>
+                            <th>Email</th>
+                            <th>Rôle</th>
+                            <th>Inscription</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTable">
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Chargement...</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section Blog -->
+        <section id="blog-section" class="section-content" style="display: none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-blog"></i> Gestion du Blog</h2>
+                <button class="btn btn-primary btn-admin">
+                    <i class="fas fa-plus"></i> Nouvel article
+                </button>
+            </div>
+
+            <div class="row" id="blogPostsAdmin">
+                <div class="col-12 text-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Chargement...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Statistiques -->
+        <section id="stats-section" class="section-content" style="display: none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-chart-bar"></i> Statistiques</h2>
+                <div class="btn-group">
+                    <button class="btn btn-outline-primary">Mensuel</button>
+                    <button class="btn btn-outline-primary">Trimestriel</button>
+                    <button class="btn btn-outline-primary">Annuel</button>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="chart-container">
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="card admin-card">
+                        <div class="card-header">
+                            <i class="fas fa-star"></i> Produits populaires
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Écran iPhone 13
+                                    <span class="badge bg-primary rounded-pill">45 ventes</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Batterie iPhone 12
+                                    <span class="badge bg-primary rounded-pill">32 ventes</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Vitre Arrière iPhone 14
+                                    <span class="badge bg-primary rounded-pill">28 ventes</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card admin-card">
+                        <div class="card-header">
+                            <i class="fas fa-chart-line"></i> Performance
+                        </div>
+                        <div class="card-body">
+                            <div class="text-center">
+                                <h3 class="text-success">+15.2%</h3>
+                                <p>Croissance des ventes ce mois</p>
+                                <hr>
+                                <h3 class="text-info">92%</h3>
+                                <p>Taux de satisfaction client</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Paramètres -->
+        <section id="settings-section" class="section-content" style="display: none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-cog"></i> Paramètres</h2>
+                <button class="btn btn-success btn-admin">
+                    <i class="fas fa-save"></i> Sauvegarder
+                </button>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card admin-card">
+                        <div class="card-header">
+                            <i class="fas fa-store"></i> Paramètres boutique
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label">Nom de la boutique</label>
+                                <input type="text" class="form-control" value="PhoneFix Pro">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email de contact</label>
+                                <input type="email" class="form-control" value="contact@phonefixpro.fr">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Téléphone</label>
+                                <input type="tel" class="form-control" value="+33 1 23 45 67 89">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Adresse</label>
+                                <textarea class="form-control" rows="3">123 Rue de la Réparation, 75000 Paris</textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card admin-card">
+                        <div class="card-header">
+                            <i class="fas fa-shield-alt"></i> Sécurité
+                        </div>
+                        <div class="card-body">
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle"></i>
+                                Dernière sauvegarde: <strong>Il y a 2 heures</strong>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Notifications email</label>
+                                <select class="form-select">
+                                    <option>Toutes les notifications</option>
+                                    <option selected>Commandes seulement</option>
+                                    <option>Aucune notification</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Session timeout (minutes)</label>
+                                <input type="number" class="form-control" value="30" min="5" max="120">
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="enable2FA" checked>
+                                <label class="form-check-label" for="enable2FA">Activer la vérification en deux étapes</label>
+                            </div>
+                            <button class="btn btn-warning w-100 mb-3">
+                                <i class="fas fa-sync-alt"></i> Vider le cache
+                            </button>
+                            <button class="btn btn-danger w-100" onclick="clearAllData()">
+                                <i class="fas fa-trash"></i> Réinitialiser toutes les données (TEST)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card admin-card mt-4">
+                <div class="card-header">
+                    <i class="fas fa-history"></i> Logs de sécurité
+                </div>
+                <div class="card-body">
+                    <div class="text-center">
+                        <button class="btn btn-info me-2" onclick="showSecurityLogs()">
+                            <i class="fas fa-eye"></i> Voir les logs
+                        </button>
+                        <button class="btn btn-danger" onclick="clearSecurityLogs()">
+                            <i class="fas fa-trash"></i> Effacer les logs
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Ajout Produit -->
+    <div class="modal fade" id="addProductModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-plus"></i> Ajouter un produit</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addProductForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nom du produit *</label>
+                                <input type="text" class="form-control" id="productName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Catégorie *</label>
+                                <select class="form-select" id="productCategory" required>
+                                    <option value="">Sélectionner...</option>
+                                    <option value="écrans">Écrans</option>
+                                    <option value="batteries">Batteries</option>
+                                    <option value="caméras">Caméras</option>
+                                    <option value="connecteurs">Connecteurs</option>
+                                    <option value="vitres">Vitres tactiles</option>
+                                    <option value="autres">Autres pièces</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="productDescription" rows="3"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Prix (€) *</label>
+                                <input type="number" class="form-control" id="productPrice" step="0.01" min="0" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Stock *</label>
+                                <input type="number" class="form-control" id="productStock" min="0" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">URL Image</label>
+                                <input type="url" class="form-control" id="productImage" placeholder="https://...">
+                            </div>
+                        </div>
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i> Les champs marqués d'un * sont obligatoires
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" form="addProductForm" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Enregistrer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Modification Produit -->
+    <div class="modal fade" id="editProductModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-edit"></i> Modifier le produit</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editProductForm">
+                        <input type="hidden" id="editProductId">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nom du produit *</label>
+                                <input type="text" class="form-control" id="editProductName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Catégorie *</label>
+                                <select class="form-select" id="editProductCategory" required>
+                                    <option value="">Sélectionner...</option>
+                                    <option value="écrans">Écrans</option>
+                                    <option value="batteries">Batteries</option>
+                                    <option value="caméras">Caméras</option>
+                                    <option value="connecteurs">Connecteurs</option>
+                                    <option value="vitres">Vitres tactiles</option>
+                                    <option value="autres">Autres pièces</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="editProductDescription" rows="3"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Prix (€) *</label>
+                                <input type="number" class="form-control" id="editProductPrice" step="0.01" min="0" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Stock *</label>
+                                <input type="number" class="form-control" id="editProductStock" min="0" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">URL Image</label>
+                                <input type="url" class="form-control" id="editProductImage">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" form="editProductForm" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Mettre à jour
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="auth.js"></script>
+    <script src="admin.js"></script>
+    
+    <script>
+        // Gestion de la navigation entre sections
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation sidebar
+            document.querySelectorAll('.nav-link[data-section]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const section = this.getAttribute('data-section');
+                    showSection(section);
+                    
+                    // Mettre à jour l'état actif
+                    document.querySelectorAll('.nav-link').forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Bouton de déconnexion mobile
+            document.getElementById('logoutBtnMobile')?.addEventListener('click', function() {
+                adminLogout();
+            });
+            
+            // Initialiser la première section
+            showSection('dashboard');
+        });
+        
+        // Fonction pour afficher une section
+        function showSection(sectionId) {
+            // Cacher toutes les sections
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Afficher la section demandée
+            const targetSection = document.getElementById(`${sectionId}-section`);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+                
+                // Rafraîchir les données si nécessaire
+                if (sectionId === 'dashboard') {
+                    loadAdminDashboard();
+                } else if (sectionId === 'products') {
+                    loadProductsTable();
+                } else if (sectionId === 'orders') {
+                    loadOrdersTable();
+                } else if (sectionId === 'users') {
+                    loadUsersTable();
+                } else if (sectionId === 'blog') {
+                    loadBlogPostsAdmin();
+                } else if (sectionId === 'stats') {
+                    setTimeout(initializeCharts, 100);
+                }
+            }
+        }
+        
+        // Mettre à jour les informations admin dans les deux menus
+        function updateAdminInfo() {
+            const user = getCurrentUser();
+            if (user) {
+                // Desktop
+                const adminName = document.getElementById('adminName');
+                const adminRole = document.getElementById('adminRole');
+                
+                if (adminName) adminName.textContent = user.username;
+                if (adminRole) {
+                    adminRole.textContent = user.role === 'superadmin' ? 'Super Admin' : 
+                                           user.role === 'admin' ? 'Admin' : 'Client';
+                    adminRole.className = user.role === 'superadmin' ? 'badge bg-danger' : 
+                                         user.role === 'admin' ? 'badge bg-warning' : 'badge bg-primary';
+                }
+                
+                // Mobile
+                const adminNameMobile = document.getElementById('adminNameMobile');
+                const adminRoleMobile = document.getElementById('adminRoleMobile');
+                
+                if (adminNameMobile) adminNameMobile.textContent = user.username;
+                if (adminRoleMobile) {
+                    adminRoleMobile.textContent = user.role === 'superadmin' ? 'Super Admin' : 
+                                                 user.role === 'admin' ? 'Admin' : 'Client';
+                    adminRoleMobile.className = user.role === 'superadmin' ? 'badge bg-danger' : 
+                                               user.role === 'admin' ? 'badge bg-warning' : 'badge bg-primary';
+                }
+            }
+        }
+        
+        // Appeler updateAdminInfo après le chargement
+        setTimeout(updateAdminInfo, 500);
+        
+        // Mettre à jour l'heure périodiquement
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById('adminTime').textContent = 
+                now.toLocaleDateString('fr-FR', { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+        }, 1000);
+    </script>
+</body>
+</html>

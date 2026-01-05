@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Produits et Services - PhoneFix Pro</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Styles personnalisés -->
+    <link rel="stylesheet" href="produit.css">
+    <style>
+     
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-mobile-alt"></i> PhoneFix Pro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Accueil</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown">
+                            Services
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="produit.html#ecrans">Écrans</a></li>
+                            <li><a class="dropdown-item" href="produit.html#batteries">Batteries</a></li>
+                            <li><a class="dropdown-item" href="produit.html#eau">Dégâts des eaux</a></li>
+                            <li><a class="dropdown-item" href="produit.html#serveur">Service Serveur</a></li>
+                            <li><a class="dropdown-item" href="produit.html#accessoires">Accessoires</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="produit.html">Produits</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="devis.html">Devis</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#mission">Notre Mission</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#blog">Blog</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="panier.html" class="btn btn-outline-light me-2 position-relative">
+                        <i class="fas fa-shopping-cart"></i> Panier
+                        <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                    </a>
+                    <a href="login.html" class="btn btn-outline-light" id="authButton">
+                        <i class="fas fa-user"></i> Connexion
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section Produits -->
+    <section class="hero-section" style="padding: 80px 0; background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold">Nos Produits et Services</h1>
+                    <p class="lead">Découvrez notre gamme complète de réparations, accessoires et services pour vos appareils mobiles.</p>
+                    <div class="mt-4">
+                        <a href="#all-products" class="btn btn-light btn-lg me-2">
+                            <i class="fas fa-boxes"></i> Voir tous les produits
+                        </a>
+                        <a href="devis.html" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-file-alt"></i> Devis gratuit
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="Produits de réparation" class="img-fluid rounded hero-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filtres par Catégorie -->
+    <section class="py-4 bg-light category-filter">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <button class="btn btn-outline-primary filter-btn active" data-filter="all">
+                            <i class="fas fa-th-large"></i> Tous les produits
+                        </button>
+                        <button class="btn btn-outline-primary filter-btn" data-filter="écrans" id="filter-ecrans">
+                            <i class="fas fa-mobile-alt"></i> Écrans
+                        </button>
+                        <button class="btn btn-outline-primary filter-btn" data-filter="batteries" id="filter-batteries">
+                            <i class="fas fa-battery-full"></i> Batteries
+                        </button>
+                        <button class="btn btn-outline-primary filter-btn" data-filter="eau" id="filter-eau">
+                            <i class="fas fa-tint"></i> Dégâts des eaux
+                        </button>
+                        <button class="btn btn-outline-primary filter-btn" data-filter="serveur" id="filter-serveur">
+                            <i class="fas fa-server"></i> Service Serveur
+                        </button>
+                        <button class="btn btn-outline-primary filter-btn" data-filter="accessoires" id="filter-accessoires">
+                            <i class="fas fa-headphones"></i> Accessoires
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalogue des Produits -->
+    <section id="all-products" class="py-5">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <h2 class="section-title">Notre Catalogue</h2>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="input-group" style="max-width: 300px; margin-left: auto;">
+                        <input type="text" id="searchProducts" class="form-control" placeholder="Rechercher un produit...">
+                        <button class="btn btn-outline-secondary" type="button">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Écrans -->
+            <div class="product-category mb-5" id="ecrans">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="border-bottom pb-2">
+                        <i class="fas fa-mobile-alt text-primary me-2"></i> Écrans
+                    </h3>
+                    <a href="#ecrans" class="btn btn-sm btn-outline-primary">
+                        Voir tout <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="row g-4" id="ecrans-products">
+                    <!-- Les écrans seront chargés ici -->
+                </div>
+            </div>
+
+            <!-- Section Batteries -->
+            <div class="product-category mb-5" id="batteries">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="border-bottom pb-2">
+                        <i class="fas fa-battery-full text-primary me-2"></i> Batteries
+                    </h3>
+                    <a href="#batteries" class="btn btn-sm btn-outline-primary">
+                        Voir tout <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="row g-4" id="batteries-products">
+                    <!-- Les batteries seront chargées ici -->
+                </div>
+            </div>
+
+            <!-- Section Dégâts des Eaux -->
+            <div class="product-category mb-5" id="eau">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="border-bottom pb-2">
+                        <i class="fas fa-tint text-primary me-2"></i> Dégâts des Eaux
+                    </h3>
+                    <a href="#eau" class="btn btn-sm btn-outline-primary">
+                        Voir tout <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="row g-4" id="eau-products">
+                    <!-- Les services eau seront chargés ici -->
+                </div>
+            </div>
+
+            <!-- Section Service Serveur -->
+            <div class="product-category mb-5" id="serveur">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="border-bottom pb-2">
+                        <i class="fas fa-server text-primary me-2"></i> Service Serveur
+                    </h3>
+                    <a href="#serveur" class="btn btn-sm btn-outline-primary">
+                        Voir tout <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="row g-4" id="serveur-products">
+                    <!-- Les services serveur seront chargés ici -->
+                </div>
+            </div>
+
+            <!-- Section Accessoires -->
+            <div class="product-category mb-5" id="accessoires">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="border-bottom pb-2">
+                        <i class="fas fa-headphones text-primary me-2"></i> Accessoires
+                    </h3>
+                    <a href="#accessoires" class="btn btn-sm btn-outline-primary">
+                        Voir tout <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="row g-4" id="accessoires-products">
+                    <!-- Les accessoires seront chargés ici -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tous les produits (vue grille) -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title">Tous nos produits</h2>
+            <div class="row g-4" id="all-products-grid">
+                <!-- Tous les produits seront chargés ici -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Services Additionnels -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title">Services additionnels</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="fas fa-shield-alt fa-3x text-primary"></i>
+                            </div>
+                            <h4 class="card-title">Garantie étendue</h4>
+                            <p class="card-text">Profitez d'une garantie de 12 mois sur toutes nos réparations. Votre tranquillité d'esprit est notre priorité.</p>
+                            <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#warrantyModal">
+                                En savoir plus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="fas fa-home fa-3x text-primary"></i>
+                            </div>
+                            <h4 class="card-title">Service à domicile</h4>
+                            <p class="card-text">Nos techniciens se déplacent chez vous pour des réparations rapides et efficaces sans vous déplacer.</p>
+                            <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#homeServiceModal">
+                                Réserver
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="fas fa-sync-alt fa-3x text-primary"></i>
+                            </div>
+                            <h4 class="card-title">Reprise d'ancien appareil</h4>
+                            <p class="card-text">Nous reprenons votre ancien téléphone et vous offrons une réduction sur l'achat d'un nouveau.</p>
+                            <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#tradeInModal">
+                                Estimer mon appareil
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Voir les détails -->
+    <div class="modal fade" id="productDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productModalTitle">Détails du produit</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img id="productModalImage" src="" alt="" class="img-fluid rounded">
+                        </div>
+                        <div class="col-md-6">
+                            <h4 id="productModalName"></h4>
+                            <div class="mb-3">
+                                <span class="price-tag" id="productModalPrice"></span>
+                                <span class="badge bg-secondary ms-2" id="productModalCategory"></span>
+                            </div>
+                            <p id="productModalDescription" class="mb-4"></p>
+                            <div class="mb-3">
+                                <strong>Stock disponible:</strong>
+                                <span id="productModalStock" class="ms-2"></span>
+                            </div>
+                            <div class="mb-4">
+                                <strong>Garantie:</strong>
+                                <span class="ms-2">6 mois sur pièces et main d'œuvre</span>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <div class="input-group" style="width: 150px;">
+                                    <button class="btn btn-outline-secondary" type="button" onclick="decreaseQuantity()">-</button>
+                                    <input type="text" class="form-control text-center" value="1" id="productModalQuantity">
+                                    <button class="btn btn-outline-secondary" type="button" onclick="increaseQuantity()">+</button>
+                                </div>
+                                <button class="btn btn-primary flex-grow-1" onclick="addToCartFromModal()">
+                                    <i class="fas fa-cart-plus"></i> Ajouter au panier
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-3">
+                        <i class="fas fa-mobile-alt"></i> PhoneFix Pro
+                    </h4>
+                    <p>Votre partenaire de confiance pour la réparation et la restauration de téléphones.</p>
+                    <div class="social-icons">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-3">Liens Rapides</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white-50 text-decoration-none">Accueil</a></li>
+                        <li class="mb-2"><a href="produit.html" class="text-white-50 text-decoration-none">Produits</a></li>
+                        <li class="mb-2"><a href="devis.html" class="text-white-50 text-decoration-none">Devis</a></li>
+                        <li class="mb-2"><a href="panier.html" class="text-white-50 text-decoration-none">Panier</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-3">Services</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#ecrans" class="text-white-50 text-decoration-none">Écrans</a></li>
+                        <li class="mb-2"><a href="#batteries" class="text-white-50 text-decoration-none">Batteries</a></li>
+                        <li class="mb-2"><a href="#eau" class="text-white-50 text-decoration-none">Dégâts des eaux</a></li>
+                        <li class="mb-2"><a href="#serveur" class="text-white-50 text-decoration-none">Service Serveur</a></li>
+                        <li class="mb-2"><a href="#accessoires" class="text-white-50 text-decoration-none">Accessoires</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-3">Contact</h5>
+                    <p class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> 123 Rue de la Réparation, Paris</p>
+                    <p class="mb-2"><i class="fas fa-phone me-2"></i> +33 1 23 45 67 89</p>
+                    <p class="mb-2"><i class="fas fa-envelope me-2"></i> contact@phonefixpro.fr</p>
+                    <p class="mb-2"><i class="fas fa-clock me-2"></i> Lun-Sam: 9h-19h</p>
+                </div>
+            </div>
+            <hr class="bg-white">
+            <div class="text-center pt-3">
+                <p>&copy; 2023 PhoneFix Pro. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Scripts personnalisés -->
+    <script src="main.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // Données supplémentaires pour les produits
+        const additionalProducts = [
+            {
+                id: 7,
+                name: "Écran iPhone 12 Pro Max",
+                description: "Écran OLED Super Retina XDR pour iPhone 12 Pro Max. Compatibilité parfaite et qualité d'origine.",
+                price: 139.99,
+                image: "https://images.unsplash.com/photo-1592910147752-1fbb6d187c04?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "écrans",
+                stock: 7
+            },
+            {
+                id: 8,
+                name: "Écran Samsung S22 Ultra",
+                description: "Écran Dynamic AMOLED 2X avec taux de rafraîchissement adaptatif jusqu'à 120Hz.",
+                price: 169.99,
+                image: "https://images.unsplash.com/photo-1592910147752-1fbb6d187c04?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "écrans",
+                stock: 4
+            },
+            {
+                id: 9,
+                name: "Batterie iPhone XR",
+                description: "Batterie haute capacité 2942mAh pour iPhone XR. Autonomie optimisée et garantie 12 mois.",
+                price: 39.99,
+                image: "https://images.unsplash.com/photo-1605236453806-6ff36851218e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "batteries",
+                stock: 12
+            },
+            {
+                id: 10,
+                name: "Batterie Samsung A52",
+                description: "Batterie 4500mAh pour Samsung Galaxy A52. Autonomie exceptionnelle et installation rapide.",
+                price: 34.99,
+                image: "https://images.unsplash.com/photo-1605236453806-6ff36851218e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "batteries",
+                stock: 9
+            },
+            {
+                id: 11,
+                name: "Diagnostic complet eau",
+                description: "Diagnostic approfondi après contact avec l'eau. Nettoyage ultrasonique et prévention corrosion.",
+                price: 49.99,
+                image: "https://images.unsplash.com/photo-1592910147752-1fbb6d187c04?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "eau",
+                stock: 99
+            },
+            {
+                id: 12,
+                name: "Récupération données après eau",
+                description: "Service spécialisé de récupération de données après dégâts des eaux.",
+                price: 99.99,
+                image: "https://images.unsplash.com/photo-1592910147752-1fbb6d187c04?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "eau",
+                stock: 99
+            },
+            {
+                id: 13,
+                name: "Déblocage iCloud/FRP",
+                description: "Déblocage iCloud pour iPhone et FRP pour Android. Service rapide et discret.",
+                price: 59.99,
+                image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "serveur",
+                stock: 99
+            },
+            {
+                id: 14,
+                name: "Mise à jour et optimisation",
+                description: "Mise à jour du système d'exploitation, optimisation des performances et nettoyage complet.",
+                price: 29.99,
+                image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "serveur",
+                stock: 99
+            },
+            {
+                id: 15,
+                name: "Chargeur rapide USB-C 30W",
+                description: "Chargeur rapide USB-C Power Delivery 30W avec câble inclus. Charge votre appareil à 50% en 30min.",
+                price: 29.99,
+                image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "accessoires",
+                stock: 25
+            },
+            {
+                id: 16,
+                name: "Écran de protection verre trempé",
+                description: "Protection en verre trempé 9H résistant aux rayures et chocs. Compatible avec la plupart des smartphones.",
+                price: 14.99,
+                image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "accessoires",
+                stock: 38
+            },
+            {
+                id: 17,
+                name: "Écran iPhone SE 2020",
+                description: "Écran LCD Retina pour iPhone SE 2020. Qualité originale avec garantie 6 mois.",
+                price: 59.99,
+                image: "https://images.unsplash.com/photo-1592910147752-1fbb6d187c04?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "écrans",
+                stock: 11
+            },
+            {
+                id: 18,
+                name: "Ensemble outils de réparation",
+                description: "Kit complet d'outils professionnels pour réparation de smartphones. 56 pièces incluses.",
+                price: 49.99,
+                image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "accessoires",
+                stock: 15
+            }
+        ];
+
+        // Variable pour stocker le produit actuellement sélectionné dans le modal
+        let currentProduct = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            updateCartCount();
+            loadAllProducts();
+            initializeFilters();
+            initializeSearch();
+            
+            // Initialiser le système de filtrage
+            initializeFilterSystem();
+        });
+
+        // Charger tous les produits
+        function loadAllProducts() {
+            // Récupérer les produits existants et ajouter les nouveaux
+            let allProducts = JSON.parse(localStorage.getItem('products')) || [];
+            
+            // Vérifier si nous devons ajouter les produits supplémentaires
+            const existingIds = allProducts.map(p => p.id);
+            const productsToAdd = additionalProducts.filter(p => !existingIds.includes(p.id));
+            
+            if (productsToAdd.length > 0) {
+                allProducts = [...allProducts, ...productsToAdd];
+                localStorage.setItem('products', JSON.stringify(allProducts));
+            }
+            
+            // Afficher les produits par catégorie
+            displayProductsByCategory(allProducts);
+            
+            // Afficher tous les produits dans la grille
+            displayAllProductsGrid(allProducts);
+        }
+
+        // Afficher les produits par catégorie
+        function displayProductsByCategory(products) {
+            const categories = {
+                'écrans': document.getElementById('ecrans-products'),
+                'batteries': document.getElementById('batteries-products'),
+                'eau': document.getElementById('eau-products'),
+                'serveur': document.getElementById('serveur-products'),
+                'accessoires': document.getElementById('accessoires-products')
+            };
+
+            // Initialiser tous les conteneurs
+            Object.values(categories).forEach(container => {
+                if (container) container.innerHTML = '';
+            });
+
+            // Grouper les produits par catégorie
+            const groupedProducts = {};
+            Object.keys(categories).forEach(category => {
+                groupedProducts[category] = products.filter(p => p.category === category);
+            });
+
+            // Afficher les produits dans chaque catégorie (maximum 4 par catégorie)
+            Object.keys(groupedProducts).forEach(category => {
+                const categoryProducts = groupedProducts[category].slice(0, 4);
+                const container = categories[category];
+                
+                if (container) {
+                    categoryProducts.forEach(product => {
+                        const productCard = createProductCard(product);
+                        container.innerHTML += productCard;
+                    });
+                }
+            });
+        }
+
+        // Afficher tous les produits dans la grille
+        function displayAllProductsGrid(products) {
+            const container = document.getElementById('all-products-grid');
+            if (!container) return;
+
+            container.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = createProductCard(product, true);
+                container.innerHTML += productCard;
+            });
+        }
+
+        // Créer une carte produit
+        function createProductCard(product, showCategory = false) {
+            const stockClass = product.stock > 10 ? 'bg-success' : product.stock > 5 ? 'bg-warning' : 'bg-danger';
+            const stockText = product.stock > 10 ? 'En stock' : product.stock > 5 ? 'Stock faible' : 'Rupture';
+            
+            return `
+                <div class="col-md-6 col-lg-4 col-xl-3" data-category="${product.category}">
+                    <div class="product-card h-100">
+                        <div class="product-image-container position-relative">
+                            <img src="${product.image}" alt="${product.name}" class="product-image">
+                            <span class="stock-badge badge ${stockClass}">${stockText}</span>
+                            ${showCategory ? 
+                                `<span class="category-badge badge bg-primary">${product.category}</span>` : 
+                                ''
+                            }
+                            <button class="btn btn-sm btn-primary quick-view-btn" onclick="showProductDetails(${product.id})">
+                                <i class="fas fa-eye"></i> Aperçu rapide
+                            </button>
+                        </div>
+                        <div class="p-3">
+                            <h5 class="mb-2">${product.name}</h5>
+                            <p class="text-muted small mb-3" style="height: 60px; overflow: hidden;">${product.description}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-tag">${product.price.toFixed(2)} €</span>
+                                <div class="product-actions">
+                                    ${product.stock > 0 ? 
+                                        `<button class="btn btn-sm btn-primary" onclick="addToCart(${product.id})">
+                                            <i class="fas fa-cart-plus"></i> Ajouter
+                                        </button>` :
+                                        `<button class="btn btn-sm btn-secondary" disabled>
+                                            <i class="fas fa-times-circle"></i> Rupture
+                                        </button>`
+                                    }
+                                </div>
+                            </div>
+                            <small class="text-muted d-block mt-2">Stock: ${product.stock} unités</small>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialiser les filtres
+        function initializeFilters() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Retirer la classe active de tous les boutons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Ajouter la classe active au bouton cliqué
+                    this.classList.add('active');
+                    
+                    // Appliquer le filtre
+                    const filter = this.getAttribute('data-filter');
+                    filterProducts(filter);
+                    
+                    // Faire défiler jusqu'à la section correspondante
+                    if (filter !== 'all') {
+                        const section = document.getElementById(filter);
+                        if (section) {
+                            section.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                });
+            });
+        }
+
+        // Initialiser la recherche
+        function initializeSearch() {
+            const searchInput = document.getElementById('searchProducts');
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    const searchTerm = this.value.toLowerCase();
+                    searchProducts(searchTerm);
+                });
+            }
+        }
+
+        // Filtrer les produits
+        function filterProducts(category) {
+            const allProducts = document.querySelectorAll('#all-products-grid .col-md-6');
+            
+            allProducts.forEach(product => {
+                if (category === 'all' || product.getAttribute('data-category') === category) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+            
+            // Si on filtre par catégorie, faire défiler jusqu'à cette catégorie
+            if (category !== 'all') {
+                const section = document.getElementById(category);
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        }
+
+        // Rechercher des produits
+        function searchProducts(searchTerm) {
+            const allProducts = document.querySelectorAll('#all-products-grid .col-md-6');
+            
+            allProducts.forEach(product => {
+                const productName = product.querySelector('h5').textContent.toLowerCase();
+                const productDesc = product.querySelector('.text-muted').textContent.toLowerCase();
+                
+                if (productName.includes(searchTerm) || productDesc.includes(searchTerm) || searchTerm === '') {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+
+        // Afficher les détails d'un produit
+        function showProductDetails(productId) {
+            const products = JSON.parse(localStorage.getItem('products')) || [];
+            currentProduct = products.find(p => p.id === productId);
+            
+            if (!currentProduct) return;
+            
+            // Remplir le modal avec les informations du produit
+            document.getElementById('productModalTitle').textContent = currentProduct.name;
+            document.getElementById('productModalImage').src = currentProduct.image;
+            document.getElementById('productModalImage').alt = currentProduct.name;
+            document.getElementById('productModalName').textContent = currentProduct.name;
+            document.getElementById('productModalPrice').textContent = currentProduct.price.toFixed(2) + ' €';
+            document.getElementById('productModalCategory').textContent = currentProduct.category;
+            document.getElementById('productModalDescription').textContent = currentProduct.description;
+            document.getElementById('productModalStock').textContent = currentProduct.stock + ' unités';
+            document.getElementById('productModalQuantity').value = 1;
+            
+            // Afficher le modal
+            const modal = new bootstrap.Modal(document.getElementById('productDetailsModal'));
+            modal.show();
+        }
+
+        // Augmenter la quantité dans le modal
+        function increaseQuantity() {
+            const quantityInput = document.getElementById('productModalQuantity');
+            let quantity = parseInt(quantityInput.value);
+            
+            if (currentProduct && quantity < currentProduct.stock) {
+                quantityInput.value = quantity + 1;
+            }
+        }
+
+        // Diminuer la quantité dans le modal
+        function decreaseQuantity() {
+            const quantityInput = document.getElementById('productModalQuantity');
+            let quantity = parseInt(quantityInput.value);
+            
+            if (quantity > 1) {
+                quantityInput.value = quantity - 1;
+            }
+        }
+
+        // Ajouter au panier depuis le modal
+        function addToCartFromModal() {
+            if (!currentProduct) return;
+            
+            const quantity = parseInt(document.getElementById('productModalQuantity').value);
+            
+            // Vérifier le stock
+            if (currentProduct.stock < quantity) {
+                alert('Stock insuffisant pour cette quantité.');
+                return;
+            }
+            
+            // Ajouter au panier
+            for (let i = 0; i < quantity; i++) {
+                addToCart(currentProduct.id);
+            }
+            
+            // Fermer le modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('productDetailsModal'));
+            modal.hide();
+            
+            // Afficher une notification
+            alert(`${quantity} x ${currentProduct.name} ajouté(s) au panier!`);
+        }
+
+        // Initialiser le système de filtrage complet
+        function initializeFilterSystem() {
+            // Lorsqu'on clique sur un filtre dans la navbar dropdown
+            const dropdownItems = document.querySelectorAll('.dropdown-item[href^="produit.html#"]');
+            dropdownItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href').split('#')[1];
+                    
+                    // Activer le bouton de filtre correspondant
+                    const filterBtn = document.getElementById(`filter-${targetId}`);
+                    if (filterBtn) {
+                        filterBtn.click();
+                    }
+                    
+                    // Faire défiler jusqu'à la section
+                    const section = document.getElementById(targetId);
+                    if (section) {
+                        e.preventDefault();
+                        section.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        }
+
+        // Fonction pour trier les produits
+        function sortProducts(sortBy) {
+            const products = JSON.parse(localStorage.getItem('products')) || [];
+            
+            let sortedProducts = [...products];
+            
+            switch(sortBy) {
+                case 'price-asc':
+                    sortedProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-desc':
+                    sortedProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'name-asc':
+                    sortedProducts.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                case 'stock-desc':
+                    sortedProducts.sort((a, b) => b.stock - a.stock);
+                    break;
+            }
+            
+            displayAllProductsGrid(sortedProducts);
+        }
+
+        // Ajouter un sélecteur de tri (à ajouter dans le HTML si nécessaire)
+        function addSortSelector() {
+            const sortHtml = `
+                <div class="col-md-3">
+                    <select class="form-select" onchange="sortProducts(this.value)">
+                        <option value="">Trier par</option>
+                        <option value="price-asc">Prix croissant</option>
+                        <option value="price-desc">Prix décroissant</option>
+                        <option value="name-asc">Nom A-Z</option>
+                        <option value="stock-desc">Stock décroissant</option>
+                    </select>
+                </div>
+            `;
+            
+            // Ajouter ce sélecteur dans le header de la section catalogue
+            const headerRow = document.querySelector('#all-products .row.mb-4');
+            if (headerRow) {
+                headerRow.innerHTML = `
+                    <div class="col-md-6">
+                        <h2 class="section-title">Notre Catalogue</h2>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <input type="text" id="searchProducts" class="form-control" placeholder="Rechercher un produit...">
+                                    <button class="btn btn-outline-secondary" type="button">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            ${sortHtml}
+                        </div>
+                    </div>
+                `;
+                // Réinitialiser l'écouteur d'événement pour la recherche
+                initializeSearch();
+            }
+        }
+
+        // Appeler cette fonction après le chargement du DOM si vous voulez le sélecteur de tri
+        // addSortSelector();
+    </script>
+</body>
+</html>

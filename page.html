@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services Premium | Réparations, Restauration & Service Serveur</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Styles généraux */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* En-tête */
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #2a3c8f, #3d4ea0);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: #ffd166;
+        }
+        
+        /* Navigation */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        nav a.active {
+            background-color: rgba(255, 209, 102, 0.9);
+            color: #1a2a6c;
+        }
+        
+        /* Bannière principale */
+        .hero {
+            background: linear-gradient(rgba(26, 42, 108, 0.85), rgba(26, 42, 108, 0.9)), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Cartes */
+        .page-content {
+            display: none;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .page-content.active {
+            display: block;
+        }
+        
+        .page-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: #1a2a6c;
+            font-size: 2.2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .page-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #ffd166, #ff9e6d);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 4rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            padding: 1.8rem 1.8rem 1rem;
+            background: linear-gradient(135deg, #1a2a6c, #2a3c8f);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .card-icon {
+            font-size: 2.2rem;
+            color: #ffd166;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .card-content {
+            padding: 1.8rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card-description {
+            margin-bottom: 1.5rem;
+            color: #555;
+            line-height: 1.7;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .features-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .features-list i {
+            color: #2a3c8f;
+        }
+        
+        .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a2a6c;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price span {
+            font-size: 1rem;
+            font-weight: normal;
+            color: #777;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, #ff9e6d, #ffd166);
+            color: #1a2a6c;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(255, 158, 109, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(255, 158, 109, 0.4);
+        }
+        
+        .btn i {
+            margin-left: 8px;
+        }
+        
+        /* Pied de page */
+        footer {
+            background: #1a2a6c;
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            color: #ffd166;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #ddd;
+            margin-bottom: 0.8rem;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            color: #ffd166;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: #ffd166;
+            color: #1a2a6c;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- En-tête avec navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-tools"></i>
+                <span>Services Premium</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" id="nav-reparations" class="active"><i class="fas fa-tools"></i> Réparations</a></li>
+                    <li><a href="#" id="nav-restauration"><i class="fas fa-utensils"></i> Restauration</a></li>
+                    <li><a href="#" id="nav-serveur"><i class="fas fa-server"></i> Service Serveur</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Bannière principale -->
+    <section class="hero">
+        <div class="container">
+            <h1>Services d'Excellence sur Mesure</h1>
+            <p>Découvrez nos prestations haut de gamme dans trois domaines d'expertise : réparations techniques, restauration de qualité et services serveur professionnels.</p>
+        </div>
+    </section>
+
+    <!-- Page Réparations -->
+    <main class="container">
+        <section id="page-reparations" class="page-content active">
+            <h2 class="page-title">Services de Réparations</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-laptop-medical"></i></div>
+                        <h3 class="card-title">Réparation Électronique</h3>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">Diagnostic et réparation de tous vos appareils électroniques : smartphones, tablettes, ordinateurs portables et de bureau.</p>
+                        <ul class="features-list">
+                            <li><i class="fas fa-check-circle"></i> Diagnostic gratuit</li>
+                            <li><i class="fas fa-check-circle"></i> Pièces d'origine garanties</li>
+                            <li><i class="fas fa-check-circle"></i> Réparation express (24-48h)</li>
+                            <li><i class="fas fa-check-circle"></i> Garantie 12 mois sur les réparations</li>
+                        </ul>
+                        <div class="price">À partir de 49€ <span>sans les pièces</span></div>
+                        <a href="#" class="btn">Demander un devis <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-home"></i></div>
+                        <h3 class="card-title">Réparation Domestique</h3>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">Interventions à domicile pour tous vos problèmes d'électricité, de plomberie, de serrurerie et de petits travaux.</p>
+                        <ul class="features-list">
+                            <li><i class="fas fa-check-circle"></i> Intervention sous 2h en urgence</li>
+                            <li><i class="fas fa-check-circle"></i> Techniciens qualifiés et assurés</li>
+                            <li><i class="fas fa-check-circle"></i> Devis détaillé et transparent</li>
+                            <li><i class="fas fa-check-circle"></i> Disponibilité 7j/7 de 8h à 22h</li>
+                        </ul>
+                        <div class="price">À partir de 65€ <span>après diagnostic</span></div>
+                        <a href="#" class="btn">Prendre rendez-vous <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-car"></i></div>
+                        <h3 class="card-title">Réparation Automobile</h3>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">Service complet d'entretien et réparation pour tous types de véhicules, avec équipement de pointe et expertise certifiée.</p>
+                        <ul class="features-list">
+                            <li><i class="fas fa-check-circle"></i> Contrôle technique inclus</li>
+                            <li><i class="fas fa-check-circle"></i> Pièces garanties 24 mois</li>
+                            <li><i class="fas fa-check-circle"></i> Prêt de véhicule possible</li>
+                            <li><i class="fas fa-check-circle"></i> Service après-vente dédié</li>
+                        </ul>
+                        <div class="price">À partir de 89€ <span>selon la panne</span></div>
+                        <a href="#" class="btn">Réserver un créneau <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page Restauration -->
+        <section id="page-restauration" class="page-content">
+            <h2 class="page-title">Services de Restauration</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-concierge-bell"></i></div>
+                        <h3 class="card-title">Traiteur Événementiel</h3>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">Organisation complète de vos événements avec un service traiteur sur mesure, de la conception du menu au service sur place.</p>
+                        <ul class="features-list">
+                            <li><i class="fas fa-check-circle"></i> Menus personnalisés</li>
+                            <li><i class="fas fa-check-circle"></i> Chefs expérimentés</li>
+                            <li><i class="fas fa-check-circle"></i> Service à domicile ou en salle</li>
+                            <li><i class="fas fa-check-circle"></i> Options végétariennes et sans allergènes</li>
+                        </ul>
+                        <div class="price">À partir de 45€ <span>par personne</span></div>
+                        <a href="#" class="btn">Consulter les menus <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-utensils"></i></div>
+                        <h3 class="card-title">Restauration d'Exception</h3>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">Expérience culinaire unique avec nos chefs étoilés qui se déplacent chez vous pour un dîner privé ou une occasion spéciale.</p>
+                        <ul class="features-list">
+                            <li><i class="fas fa-check-circle"></i> Chef personnel à domicile</li>
+                            <li><i class="fas fa-check-circle"></i> Courses et préparation incluses</li>
+                            <li><i class="fas fa-check-circle"></i> Dégustation de vins d'accompagnement</li>
+                            <li><i class="fas fa-check-circle"></i> Service de vaisselle et nettoyage</li>
+                        </ul>
+                        <div class="price">À partir de 120€ <span>par personne</span></div>
+                        <a href="#" class="btn">Réserver une expérience <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-birthday-cake"></i></div>
+                        <h3 class="card-title">Pâtisserie sur Mesure</h3>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">Création de pâtisseries et desserts d'exception pour toutes vos occasions : mariages, anniversaires, événements d'entreprise.</p>
+                        <ul class="features-list">
+                            <li><i class="fas fa-check-circle"></i> Desserts personnalisés</li>
+                            <li><i class="fas fa-check-circle"></i> Wedding cake design</li>
+                            <li><i class="fas fa-check-circle"></i> Livraison et installation</li>
+                            <li><i class="fas fa-check-circle"></i> Ateliers pâtisserie en option</li>
+                        </ul>
+                        <div class="price">À partir de 75€ <span>pour un gâteau</span></div>
+                        <a href="#" class="btn">Voir le portfolio <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page Service Serveur -->
+        <section id="page-serveur" class="page-content">
+            <h2 class="page-title">Services Serveur Professionnels</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                        <h3 class="card-title">Hébergement Cloud</h3>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">Solutions d'hébergement cloud sécurisées et performantes pour vos sites web, applications et bases de données.</p>
+                        <ul class="features-list">
+                            <li><i class="fas fa-check-circle"></i> 99.9% de disponibilité garantie</li>
+                            <li><i class="fas fa-check-circle"></i> Sauvegardes automatiques quotidiennes</li>
+                            <li><i class="fas fa-check-circle"></i> Support technique 24h/24 et 7j/7</li>
+                            <li><i class="fas fa-check-circle"></i> Certificats SSL inclus</li>
+                        </ul>
+                        <div class="price">À partir de 19.99€ <span>par mois</span></div>
+                        <a href="#" class="btn">Démarrer l'essai gratuit <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3 class="card-title">Sécurité & Maintenance</h3>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">Services complets de sécurisation, surveillance et maintenance de vos serveurs et infrastructures informatiques.</p>
+                        <ul class="features-list">
+                            <li><i class="fas fa-check-circle"></i> Surveillance 24/7 des serveurs</li>
+                            <li><i class="fas fa-check-circle"></i> Mises à jour et correctifs de sécurité</li>
+                            <li><i class="fas fa-check-circle"></i> Protection DDoS avancée</li>
+                            <li><i class="fas fa-check-circle"></i> Rapports de performance mensuels</li>
+                        </ul>
+                        <div class="price">À partir de 89€ <span>par mois</span></div>
+                        <a href="#" class="btn">Demander un audit <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-database"></i></div>
+                        <h3 class="card-title">Gestion de Bases de Données</h3>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">Administration, optimisation et sauvegarde de vos bases de données pour garantir performance et sécurité des données.</p>
+                        <ul class="features-list">
+                            <li><i class="fas fa-check-circle"></i> Administration MySQL/PostgreSQL</li>
+                            <li><i class="fas fa-check-circle"></i> Optimisation des performances</li>
+                            <li><i class="fas fa-check-circle"></i> Plan de reprise d'activité</li>
+                            <li><i class="fas fa-check-circle"></i> Migration sécurisée des données</li>
+                        </ul>
+                        <div class="price">À partir de 149€ <span>par mois</span></div>
+                        <a href="#" class="btn">Consulter un expert <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Services Premium</h3>
+                    <p>Votre partenaire pour des services d'exception dans les domaines de la réparation, de la restauration et des services serveur.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Nos Services</h3>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Réparations</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Restauration</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Service Serveur</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Accessoires</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Avenue des Champs-Élysées, 75008 Paris</p>
+                    <p><i class="fas fa-phone"></i> 01 23 45 67 89</p>
+                    <p><i class="fas fa-envelope"></i> contact@services-premium.fr</p>
+                    <p><i class="fas fa-clock"></i> Lun-Ven: 9h-19h | Sam: 10h-18h</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Services Premium. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation entre les pages
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('nav a');
+            const pages = document.querySelectorAll('.page-content');
+            
+            // Fonction pour changer de page
+            function showPage(pageId) {
+                // Masquer toutes les pages
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Afficher la page sélectionnée
+                document.getElementById(pageId).classList.add('active');
+                
+                // Mettre à jour la navigation active
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.id === `nav-${pageId.split('-')[1]}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            
+            // Écouter les clics sur les liens de navigation
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetPage = this.id.replace('nav-', 'page-');
+                    showPage(targetPage);
+                    
+                    // Animation douce vers le haut de la page
+                    window.scrollTo({
+                        top: document.querySelector('.hero').offsetHeight,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Navigation au chargement initial (pour liens directs)
+            const hash = window.location.hash.substring(1);
+            if (hash && ['reparations', 'restauration', 'serveur'].includes(hash)) {
+                showPage(`page-${hash}`);
+            }
+        });
+    </script>
+</body>
+</html>
